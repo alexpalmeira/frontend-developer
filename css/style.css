@@ -14,6 +14,84 @@
     --font-montserrat: "Montserrat", sans-serif;
 }
 
+
+
+
+/* Botão flutuante fixo no canto inferior direito */
+.btn-voltar-topo {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 999;
+
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+
+  /* Fundo escuro translúcido (combina com o background da página) */
+  background: rgba(13, 17, 34, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  /* Borda e brilho em ciano neon (estilo botão "CONTATO") */
+  border: 2px solid #22d3ee;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.35),
+              inset 0 0 8px rgba(34, 211, 238, 0.15);
+
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  /* Opcional: use as 2 linhas abaixo se for ativar com o JS de scroll */
+  /* opacity: 0; */
+  /* visibility: hidden; */
+}
+
+/* Ponta de seta para cima feita apenas com CSS */
+.seta-cima {
+  width: 12px;
+  height: 12px;
+  border-top: 3px solid #f8fafc;
+  border-left: 3px solid #f8fafc;
+  transform: rotate(45deg);
+  margin-top: 5px; /* Compensa a inclinação para centralizar visualmente */
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Efeito Hover (muda o brilho para roxo/azul neon e sobe levemente) */
+.btn-voltar-topo:hover {
+  transform: translateY(-4px);
+  border-color: #a855f7;
+  background: rgba(37, 99, 235, 0.25);
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.55),
+              0 0 10px rgba(34, 211, 238, 0.4);
+}
+
+.btn-voltar-topo:hover .seta-cima {
+  border-color: #22d3ee;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+/* Classe usada pelo JS opcional para exibir o botão ao rolar */
+.btn-voltar-topo.visivel {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Ajuste para telas menores (celular) */
+@media (max-width: 768px) {
+  .btn-voltar-topo {
+    bottom: 20px;
+    right: 20px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
 body {
     background-color: var(--dark-main);
     color: #ffffff;
